@@ -1,0 +1,80 @@
+{% load static %}
+
+<div id="blog">
+    <div class="container px-3 px-md-5 padding-medium pt-0">
+        <div class="section-header d-md-flex justify-content-between align-items-center mb-3">
+            <h2 class="display-5 fw-light text-uppercase">Recent Blog Post</h2>
+            <div>
+                <a href="{% url 'blog' %}" class="btn btn-outline-dark py-3 px-5">Read Blog</a>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for post in posts %}
+            <div class="col-md-4 my-4">
+                <div class="position-relative">
+                    <!-- Image Wrapper -->
+                    <div class="image-wrapper position-relative">
+                        {% if post.image %}
+                        <a href="{% url 'post' post.pk %}">
+                            <img src="{{ post.image.url }}" class="img-fluid w-100" alt="{{ post.title }}">
+                        </a>
+                        {% else %}
+                        <a href="{% url 'post' post.pk %}">
+                            <img src="{% static 'images/default_image.jpg' %}" class="img-fluid w-100"
+                                 alt="{{ post.title }}">
+                        </a>
+                        {% endif %}
+
+                        <!-- Date overlay (no link) -->
+                        <div class="date-overlay">
+                            <span class="day">{{ post.created_at|date:"d" }}</span>
+                            <span class="month">{{ post.created_at|date:"M" }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Post Title (with link) -->
+                    <div class="card-body p-0 mt-3">
+                        <a href="{% url 'post' post.pk %}" class="text-decoration-none">
+                            <h3 class="card-title pt-2 pb-3 m-0">{{ post.title }}</h3>
+                        </a>
+                        <div class="card-text">
+                            <p class="blog-paragraph fs-6">{{ post.content|truncatewords:10 }}</p>
+                        </div>
+                        <a href="{% url 'post' post.pk %}" class="blog-read">read more</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+
+<style>
+
+/* Date styling on image */
+.date-overlay {
+    position: absolute;
+    top: 10px; /* Position slightly down from the top */
+    left: 15px; /* Align to the left */
+    color: #FFFFFF; /* White color */
+    font-family: 'Playfair Display', serif; /* Elegant serif font */
+    font-weight: 700; /* Bold */
+    text-transform: uppercase; /* Uppercase for uniformity */
+}
+
+.date-overlay .day {
+    font-size: 3.5rem; /* Larger font for the day */
+    line-height: 1; /* Adjust line height for better vertical spacing */
+    font-weight: 700; /* Bold weight */
+}
+
+.date-overlay .month {
+    font-size: 1.5rem; /* Smaller size for month */
+    line-height: 1; /* Line height adjustment */
+    letter-spacing: 0.05em; /* Small letter spacing for clarity */
+}
+
+
+</style>

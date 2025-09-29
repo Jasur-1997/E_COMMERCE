@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+
+{% include 'clothes/components/banner/_thank_you.html' %}
+
+
+<section id="thank-you">
+    <div class="container text-center py-5">
+
+        <div class="thank-you-message my-5">
+            <h1 class="display-4 text-success">Thank You for Your Order!</h1>
+            <p class="lead">Your order has been successfully processed and is on its way!</p>
+            <p class="text-muted">An email confirmation has been sent to your registered email address. You will receive updates once your order is shipped.</p>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="next-steps my-5">
+            <h2 class="h4">What Happens Next?</h2>
+            <p class="text-muted">Your order is being prepared for shipment. Once it ships, we will send you a tracking number.</p>
+            <p>In the meantime, feel free to browse our store or <a href="{% url 'checkout' %}">view your order history</a>.</p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="thank-you-buttons my-5">
+            <a href="{% url 'shop' %}" class="btn btn-outline-dark">Continue Shopping</a>
+            <a href="{% url 'index' %}" class="btn btn-dark">Return Home</a>
+        </div>
+    </div>
+</section>
+
+
+{% endblock main %}

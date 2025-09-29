@@ -1,0 +1,85 @@
+{% load clothes_tags %}
+{% load static %}
+
+<svg style="display: none;">
+
+    <!-- Unfilled Heart -->
+    <symbol id="heart-outline" viewBox="0 0 24 24">
+        <path fill="none" stroke="black" stroke-width="2"
+              d="M12 21s-7.5-5.33-7.5-11.25a5.25 5.25 0 0110.5 0 5.25 5.25 0 0110.5 0C19.5 15.67 12 21 12 21z"/>
+    </symbol>
+
+    <!-- Filled Heart -->
+    <symbol id="heart-filled" viewBox="0 0 24 24">
+        <path fill="black"
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </symbol>
+</svg>
+
+
+<div class="product-item position-relative">
+
+    <div class="badge-container position-absolute top-0 start-0 m-2">
+        {% if product.discount > 0 %}
+        <div class="discount-badge bg-danger text-white py-1 px-3 rounded-pill">
+            -{{ product.discount }}%
+        </div>
+        {% endif %}
+
+        <div class="status-badge py-1 px-3 rounded-pill mt-2">
+            {{ product.get_status_display }}
+        </div>
+    </div>
+
+    <a href="{% url 'product' product.slug %}">
+        <img src="{{ product.get_first_photo }}" alt="{{ product.title }}" class="img-fluid">
+    </a>
+
+
+    <div class="cart-concern">
+        <div class="cart-button d-flex justify-content-between align-items-center">
+            <a href="{% url 'to_cart' product.pk %}" class="btn-wrap d-flex align-items-center text-capitalize fs-6">add
+                to cart
+                <svg class="arrow" width="20" height="20">
+                    <use xlink:href="#arrow-right"></use>
+                </svg>
+            </a>
+            <a href="{% url 'product' product.slug %}" class="view-btn">
+                <svg class="expand" width="16" height="16">
+                    <use xlink:href="#expand"></use>
+                </svg>
+            </a>
+
+            {% if request.user.is_authenticated %}
+            {% check_wishlist request product.pk as wish %}
+            <a href="{% url 'wishlist_action' product.pk %}" class=" px-4 ">
+
+                {% if wish %}
+                <svg class="heart-icon" width="25" height="25">
+                    <use xlink:href="#heart-filled"></use>
+                </svg>
+
+                {% else %}
+                <svg class="heart-icon" width="25" height="25">
+                    <use xlink:href="#heart-outline"></use>
+                </svg>
+                {% endif %}
+            </a>
+            {% endif %}
+
+
+        </div>
+    </div>
+
+
+    <div class="d-flex justify-content-between mt-2">
+        <h5><a href="#" class="item-name secondary-font">{{ product.title }}</a></h5>
+
+
+        {% if product.discount > 0 %}
+        <h5 class="money fw-bold secondary-font">${{ product.get_discount_price|floatformat:2 }}</h5>
+        {% else %}
+        <h5 class="money fw-bold secondary-font">${{ product.price|floatformat:2 }}</h5>
+        {% endif %}
+    </div>
+</div>

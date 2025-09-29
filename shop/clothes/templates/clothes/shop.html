@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+
+
+{% include 'clothes/components/banner/_banner.html' %}
+
+  <section id="shop">
+    <div class="container px-3 px-md-5 padding-medium">
+      <div class="row flex-md-row-reverse g-md-5 mb-5">
+
+        {% include 'clothes/components/shop/_product_list.html' %}
+
+        {% include 'clothes/components/shop/_aside.html' %}
+
+      </div>
+    </div>
+  </section>
+
+
+
+{% endblock main %}

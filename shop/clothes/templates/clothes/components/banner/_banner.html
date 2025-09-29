@@ -1,0 +1,19 @@
+{% load static %}
+<main id="banner">
+    <div class="position-relative"
+      style="background: url({% static 'images/video.jpg'%}); background-size: cover; background-repeat: no-repeat; background-position: center; height: 70vh;">
+      <div class="container-fluid ">
+        <div class="hero-content text-center position-absolute start-50 top-50 translate-middle">
+          <h2 class="display-1 text-uppercase text-white mb-0">Shop</h2>
+
+
+
+          <nav class="breadcrumb d-flex justify-content-center mt-3 me-1">
+            <a class="breadcrumb-item text-white" href="{% url 'index' %}">Home</a>
+            <a class="breadcrumb-item text-white">Pages</a>
+            <a class="breadcrumb-item active text-white" aria-current="page">Shop</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>

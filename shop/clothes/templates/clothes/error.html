@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+
+{% include 'clothes/components/banner/_error_banner.html' %}
+<div class="container text-center my-5">
+    <h1 class="display-4 text-danger">Oops! Something went wrong.</h1>
+    <p class="lead">The page you're looking for doesn't seem to exist.</p>
+    <h1 class="display-1 text-black ">404</h1>
+    <h4 class="text-black ">Page not found</h4>
+
+
+</div>
+
+<div class="d-flex justify-content-center">
+    <a href="{% url 'index' %}" class="btn btn-site-style btn-lg px-5 py-3">Go to Homepage</a>
+</div>
+
+
+{% endblock main %}

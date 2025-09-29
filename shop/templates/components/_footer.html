@@ -1,0 +1,103 @@
+{% load static %}
+
+
+<section id="subscribe" class="padding-medium">
+    <div class="container">
+        <h3 class="display-1 text-center mb-5 text-muted opacity-25 ">SUBSCRIBE US</h3>
+        <div class="offset-lg-3 col-lg-6">
+            <form method="POST">
+                {% csrf_token %}
+                <div class="input-group">
+                    <input type="email" name="email" class="form-control rounded-0 border-black" placeholder="Write your email address here..." required>
+                    <span class="input-group-btn">
+                        <button class="btn btn-dark rounded-0 px-5" type="submit">Subscribe</button>
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+
+<section id="footer" class="bg-black text-white">
+    <div class="container padding-medium">
+        <div class="row">
+            <div class="col-md-6 col-lg-3 mb-3 mb-lg-0">
+                <div class="logo"><img src="{% static 'images/Logo.png' %}" alt="logo"></div>
+            </div>
+            <div class="col-md-6 col-lg-2 mb-3 mb-lg-0">
+                <nav>
+                    <ul class="list-unstyled">
+                        <li class="nav-item mb-2">
+                            <a class="nav-link nav-link-ltr" href="{% url 'about' %}">ABOUT</a>
+                        </li>
+                        <li class="nav-item mb-2 ">
+                            <a class="nav-link nav-link-ltr">SHOP</a>
+                        <li class="nav-item mb-2">
+                            <a class="nav-link nav-link-ltr" href="{% url 'shop' %}">SALE</a>
+                        </li>
+                        <li class="nav-item mb-2">
+                            <a class="nav-link nav-link-ltr" href="{% url 'blog' %}">ARTICLES</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-md-6 col-lg-2 mb-3 mb-lg-0">
+                <nav>
+                    <ul class="list-unstyled">
+                        <li class="nav-item mb-2"><a class="nav-link nav-link-ltr" href="#">TRACK ORDER</a></li>
+                        <li class="nav-item mb-2"><a class="nav-link nav-link-ltr" href="#">RETURN POLICY</a></li>
+                        <li class="nav-item mb-2"><a class="nav-link nav-link-ltr" href="{% url 'checkout' %}">SHIPPING</a></li>
+                        <li class="nav-item mb-2"><a class="nav-link nav-link-ltr" href="{% url 'contact' %}">CONTACT US</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-md-6 col-lg-2 mb-3 mb-lg-0">
+                <nav>
+                    <ul class="list-unstyled">
+                        <li class="nav-item mb-2"><a class="nav-link nav-link-ltr" href="#">FACEBOOK</a></li>
+                        <li class="nav-item mb-2"><a class="nav-link nav-link-ltr" href="#">INSTAGRAM</a></li>
+                        <li class="nav-item mb-2"><a class="nav-link nav-link-ltr" href="#">TWITTER</a></li>
+                        <li class="nav-item mb-2"><a class="nav-link nav-link-ltr" href="#">YOUTUBE</a></li>
+                        <li class="nav-item mb-2"><a class="nav-link nav-link-ltr" href="#">PINTEREST</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-3 mb-lg-0">
+                Do you have any queries?<br>
+                <a href="#" class="text-decoration-underline text-white">templatesjungle@gmail.com</a> <br>
+                If you need support? Give us a call. <br>
+                +12 23 34 456 678
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="copyright text-center">
+        <p class="m-0 pb-3">© 2024 Modish. All rights reserved by <a href="https://templatesjungle.com/"
+                                                                     target="_blank"
+                                                                     class="text-decoration-underline text-white">
+            TemplatesJungle</a></p>
+    </div>
+</section>
+
+<!-- Video Popup -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <svg class="bi"
+                         width="40" height="40">
+                        <use xlink:href="#close-sharp"></use>
+                    </svg>
+                </button>
+                <div class="ratio ratio-16x9">
+                    <iframe class="embed-responsive-item" src="" id="video" allowscriptaccess="always"
+                            allow="autoplay"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

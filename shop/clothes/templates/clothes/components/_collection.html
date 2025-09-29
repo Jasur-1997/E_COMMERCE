@@ -1,0 +1,30 @@
+{% load static %}
+
+<section id="collection">
+        <div class="container-fluid">
+            <div class="row mt-4">
+                <div class="col-lg-6 ps-lg-0">
+                    <div class="position-relative img-fluid"
+                        style=" background: url({% static 'images/women-section.png' %});background-size: cover; background-repeat: no-repeat; background-position: center; height: 100vh;">
+                        <div class="text position-absolute text-center m-auto w-100 top-50">
+                            <h3 class="display-2 text-white mb-3">WOMEN</h3>
+                            <div>
+                                <a href="{% url 'shop' %}" class="btn btn-light">SHOP COLLECTION </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 pe-lg-0">
+                    <div class="position-relative img-fluid"
+                        style="background: url({% static 'images/men-section.png' %});background-size: cover; background-repeat: no-repeat; background-position: center; height: 100vh;">
+                        <div class="text position-absolute text-center m-auto w-100 top-50">
+                            <h3 class="display-2 text-white mb-3">MEN</h3>
+                            <div>
+                               <a href="{% url 'shop' %}" class="btn btn-light">SHOP COLLECTION </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

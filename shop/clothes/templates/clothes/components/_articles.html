@@ -1,0 +1,57 @@
+{% load static %}
+<section class="articles">
+    <div class="container">
+        <div class="d-block d-md-flex justify-content-between align-items-center mb-4">
+            <h3 class="display-5 fw-normal secondary-font">NEWS ARTICLES</h3>
+            <div>
+                <a href="{% url 'blog' %}" class="btn btn-outline-dark py-3 px-5">Read Blog</a>
+            </div>
+        </div>
+        <div class="article">
+            <div class="row">
+                {% if posts %}
+                {% for post in posts %}
+                <div class="col-md-4 my-4">
+                    <div class="position-relative">
+                        <!-- Image Wrapper -->
+                        <div class="image-wrapper position-relative">
+
+                            {% if post.image %}
+
+                            <a href="{% url 'post' post.pk %}">
+                                <img src="{{ post.image.url }}" class="img-fluid w-100" alt="{{ post.title }}">
+                            </a>
+                            {% else %}
+                            <a href="{% url 'post' post.pk %}">
+                                <img src="{% static 'images/default_image.jpg' %}" class="img-fluid w-100"
+                                     alt="{{ post.title }}">
+                            </a>
+                            {% endif %}
+                            <div class="date-overlay">
+                                <span class="day">{{ post.created_at|date:"d" }}</span>
+                                <span class="month">{{ post.created_at|date:"M" }}</span>
+                                <span class="month">{{ post.created_at|date:"Y" }}</span>
+                            </div>
+
+                        </div>
+
+                        <!-- Post Title (with link) -->
+                        <div class="card-body p-0 mt-3">
+                            <a href="{% url 'post' post.pk %}" class="text-decoration-none">
+                                <h3 class="card-title pt-2 pb-3 m-0">{{ post.title }}</h3>
+                            </a>
+                            <div class="card-text">
+                                <p class="blog-paragraph fs-6">{{ post.content|truncatewords:10 }}</p>
+                            </div>
+                            <a href="{% url 'post' post.pk %}" class="blog-read">read more</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>No articles found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>

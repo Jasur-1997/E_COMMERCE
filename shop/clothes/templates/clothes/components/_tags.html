@@ -1,0 +1,105 @@
+{% load static %}
+
+{% for tag in tags %}
+<section id="new-arrivals" class="position-relative padding-medium">
+    <div class="container">
+        <div class="d-block d-md-flex justify-content-between align-items-center mb-4">
+            <h3 class="display-5 fw-normal secondary-font">{{ tag.title }}</h3>
+            <div><a href="{% url 'shop' %}" class="btn1">SHOP ALL</a></div>
+        </div>
+        <div class="swiper mySwiper-{{ forloop.counter }}">
+            <div class="swiper-wrapper">
+                {% for product in tag.product_set.all|slice:"6" %}
+                <div class="swiper-slide">
+                    {% include 'clothes/components/_product_item.html' %}
+                </div>
+                {% endfor %}
+            </div>
+            <div class="swiper-pagination new-arrival-pagination position-relative d-block d-lg-none mt-5"></div>
+        </div>
+
+        <div class="position-absolute top-50 end-0 translate-middle-y me-5 swiper-button-next swiper-button-next-{{ forloop.counter }} d-lg-block d-none">
+            <svg class="arrow" width="80" height="80">
+                <use xlink:href="#arrow-right"></use>
+            </svg>
+        </div>
+
+        <div class="position-absolute top-50 start-0 translate-middle-y ms-5 swiper-button-prev swiper-button-prev-{{ forloop.counter }} d-lg-block d-none">
+            <svg class="arrow" width="80" height="80">
+                <use xlink:href="#arrow-left"></use>
+            </svg>
+        </div>
+    </div>
+</section>
+
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const swipers = document.querySelectorAll('.swiper');
+
+    swipers.forEach(function(swiperElement, index) {
+        var swiper = new Swiper('.mySwiper-' + (index + 1), {
+            slidesPerView: 1,  // Количество видимых слайдов
+            spaceBetween: 10,  // Расстояние между слайдами
+            loop: true,  // Бесконечная прокрутка
+            navigation: {
+                nextEl: '.swiper-button-next-' + (index + 1),  // Кнопка "вперёд"
+                prevEl: '.swiper-button-prev-' + (index + 1),  // Кнопка "назад"
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,  // Пагинация с возможностью клика
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 40,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 50,
+                },
+            },
+        });
+    });
+});
+</script>
+<style>
+    .swiper-button-next, .swiper-button-prev {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+}
+.swiper-button-next, .swiper-button-prev {
+    background-color: rgba(0, 0, 0, 0.5); /* Пример фона для стрелок */
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: pointer; /* Это свойство отвечает за появление "пальчика" */
+}
+
+.swiper-button-next:hover, .swiper-button-prev:hover {
+    background-color: rgba(0, 0, 0, 0.7); /* Эффект при наведении */
+}
+
+
+
+</style>
+
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+{% endfor %}

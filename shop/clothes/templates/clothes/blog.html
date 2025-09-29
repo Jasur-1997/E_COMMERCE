@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<main id="banner">
+    <div class="position-relative"
+         style="background: url({% static 'images/video.jpg' %}); background-size: cover; background-repeat: no-repeat; background-position: center; height: 70vh;">
+        <div class="container-fluid ">
+            <div class="hero-content text-center position-absolute start-50 top-50 translate-middle">
+                <h2 class="display-1 text-uppercase text-white mb-0">Blog</h2>
+
+                <nav class="breadcrumb d-flex justify-content-center mt-3 me-1">
+                    <a class="breadcrumb-item text-white" href="{% url 'index' %}">Home</a>
+                    <a class="breadcrumb-item text-white" href="#">Pages</a>
+                    <a class="breadcrumb-item active text-white" aria-current="page">Blog</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</main>
+
+<section id="blog">
+    <div class="container px-3 px-md-5 padding-medium">
+        <div class="row">
+            {% for post in posts %}
+            <div class="col-md-4 my-4">
+                <div class="card position-relative">
+                    {% if post.image %}
+                    <div class="date-overlay position-absolute text-white">
+                            <span class="day">{{ post.created_at|date:"d" }}</span>
+                            <span class="month">{{ post.created_at|date:"M" }}</span>
+                    </div>
+                    <a href="{% url 'post' post.pk %}">
+                        <img src="{{ post.image.url }}" class="img-fluid" alt="{{ post.title }}">
+                    </a>
+
+                    {% else %}
+                    <img src="{% static 'images/default_image.jpg' %}" class="img-fluid" alt="{{ post.title }}">
+                    {% endif %}
+                    <div class="card-body p-0">
+
+                        <a href="{% url 'post' post.pk %}">
+                            <h3 class="card-title pt-4 pb-3 m-0">{{ post.title }}</h3>
+                        </a>
+
+                        <div class="card-text">
+                            <p class="blog-paragraph fs-6">{{ post.content|truncatewords:20 }}</p>
+                            <a href="{% url 'post' post.pk %}" class="blog-read">read more</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <nav class="navigation paging-navigation text-center mt-5" role="navigation">
+            <div class="pagination loop-pagination d-flex justify-content-center align-items-center">
+
+                {% if posts.has_previous %}
+                <a href="?page={{ posts.previous_page_number }}" class="btn btn-light rounded me-2">Previous</a>
+                {% endif %}
+
+                {% for page in posts.paginator.page_range %}
+                {% if posts.number == page %}
+                <span aria-current="page" class="page-numbers fs-4 mx-3 current">{{ page }}</span>
+                {% else %}
+                <a class="page-numbers fs-4 mx-3" href="?page={{ page }}">{{ page }}</a>
+                {% endif %}
+                {% endfor %}
+
+                {% if posts.has_next %}
+                <a href="?page={{ posts.next_page_number }}" class="btn btn-dark rounded ms-2">Next</a>
+                {% endif %}
+
+            </div>
+        </nav>
+    </div>
+</section>
+
+
+
+<style>
+/* Date styling on image */
+.date-overlay {
+    position: absolute;
+    top: 10px; /* Position slightly down from the top */
+    left: 15px; /* Align to the left */
+    color: #FFFFFF; /* White color */
+    font-family: 'Playfair Display', serif; /* Elegant serif font */
+    font-weight: 700; /* Bold */
+    text-transform: uppercase; /* Uppercase for uniformity */
+}
+
+.date-overlay .day {
+    font-size: 3.5rem; /* Larger font for the day */
+    line-height: 1; /* Adjust line height for better vertical spacing */
+    font-weight: 700; /* Bold weight */
+}
+
+.date-overlay .month {
+    font-size: 1.5rem; /* Smaller size for month */
+    line-height: 1; /* Line height adjustment */
+    letter-spacing: 0.05em; /* Small letter spacing for clarity */
+}
+
+</style>
+
+{% endblock %}
+

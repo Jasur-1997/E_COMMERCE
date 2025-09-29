@@ -1,0 +1,17 @@
+{% load static %}
+
+<main id="billboard">
+    <div class="position-relative"
+         style="background: url({% static 'images/header-img.png' %}); background-size: cover; background-repeat: no-repeat; background-position: center; height: 100vh;">
+        <div class="container">
+            <div class="offset-3 position-absolute top-50 start-0 translate-middle-y">
+                <div class="py-5">
+                    <h2 class="display-1 text-white text-center text-md-start">TRUE<br>CLASSICS.</h2>
+                </div>
+                <div>
+                    <a href="{% url 'shop' %}" class="btn btn-light">SHOP COLLECTION </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

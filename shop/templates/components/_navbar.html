@@ -1,0 +1,246 @@
+{% load static %}
+
+
+<div class="search-popup">
+    <div class="search-popup-container">
+
+        <form role="search" method="get" class="form-group" action="">
+            <input type="search" id="search-form" class="form-control border-0 border-bottom"
+                   placeholder="Type and press enter" value="" name="s"/>
+            <button type="submit" class="search-submit border-0 position-absolute bg-white"
+                    style="top: 15px;right: 15px;">
+                <svg class="search" width="24" height="24">
+                    <use xlink:href="#search"></use>
+                </svg>
+            </button>
+        </form>
+
+        <h5 class="cat-list-title">Browse Categories</h5>
+
+        <ul class="cat-list">
+            <li class="cat-list-item mb-3">
+                <a href="#" title="Make-Up">Make-Up</a>
+            </li>
+            <li class="cat-list-item mb-3">
+                <a href="#" title="Skin Care">Skin Care</a>
+            </li>
+            <li class="cat-list-item mb-3">
+                <a href="#" title="Bath Products">Bath Products</a>
+            </li>
+            <li class="cat-list-item mb-3">
+                <a href="#" title="Hair">Hair</a>
+            </li>
+            <li class="cat-list-item mb-3">
+                <a href="#" title="Body Care">Body Care</a>
+            </li>
+            <li class="cat-list-item mb-3">
+                <a href="#" title="Nails">Nails</a>
+            </li>
+            <li class="cat-list-item mb-3">
+                <a href="#" title="Tools $ Brushes">Tools $ Brushes</a>
+            </li>
+        </ul>
+
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasCart"
+     aria-labelledby="My Cart">
+    <div class="offcanvas-header justify-content-center">
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="order-md-last">
+            <h4 class="d-flex justify-content-between align-items-center mb-4">
+                <span class="text-primary">Your cart</span>
+                <!-- Display the total number of items in the cart -->
+                <span class="badge bg-primary rounded-circle pt-2">{{ cart_total_quantity }}</span>
+            </h4>
+
+            <!-- Product list -->
+            <ul class="list-group mb-4">
+                <!-- Loop through each cart product -->
+                {% for cart_product in products %}
+                <li class="list-group-item d-flex justify-content-between lh-sm">
+                    <div>
+                        <!-- Display product title -->
+                        <h6 class="my-0">{{ cart_product.product.title }}</h6>
+                        <!-- Display product details like size and color -->
+                        <small class="text-body-secondary">{{ cart_product.color }} / {{ cart_product.size }}</small>
+                    </div>
+                    <!-- Display total price for the product -->
+                    <span class="text-body-secondary">${{ cart_product.get_total_price }}</span>
+                </li>
+                {% empty %}
+                <!-- Show message if cart is empty -->
+                <li class="list-group-item d-flex justify-content-between lh-sm">
+                    <span>Your cart is empty.</span>
+                </li>
+                {% endfor %}
+
+                <!-- Total price of the cart -->
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="fw-bold">Total (USD)</span>
+                    <strong>${{ cart_total_price }}</strong>
+                </li>
+            </ul>
+
+            <!-- Button to proceed to checkout -->
+            <a href="{% url 'checkout' %}" class="w-100 btn btn-dark" type="button">Continue to checkout</a>
+        </div>
+    </div>
+</div>
+
+
+<header class="position-absolute top-0 start-0 w-100 z-1">
+    <nav class="navbar navbar-expand-lg navbar-light pt-4">
+        <div class="container-fluid align-items-center align-items-lg-start mx-lg-5">
+
+            <a class="navbar-brand" href="{% url 'index' %}"><img src="{% static 'images/logo.png' %}" alt="logo"
+                                                                  class="img-fluid"></a>
+            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="d-flex d-lg-none list-unstyled mt-3">
+                    <div class="login me-3 align-items-center">
+                        <li><a class="nav-link nav-link-ltr" href="{% url 'account' %}">
+                            <svg class="man" width="15">
+                                height="15">
+                                <use xlink:href="#man"></use>
+                            </svg> &nbsp; LOGIN</a></li>
+                    </div>
+                    <div class="search me-3 ">
+                        <li class="search-box"><a class="nav-link nav-link-ltr search-button" href="#">
+                            <svg
+                                    class="search" width="15" height="15">
+                                <use xlink:href="#search"></use>
+                            </svg> &nbsp; SEARCH</a></li>
+                    </div>
+                    <div class="wish me-3 ">
+                        <li><a class="nav-link nav-link-ltr" href="#">
+                            <svg class="wishlist" width="15" height="15">
+                                <use xlink:href="#wishlist"></use>
+                            </svg> &nbsp; (<span class="badge bg-primary rounded-circle">{{ request.session.wishlist_count }}</span>
+                            )</a></li>
+                    </div>
+                    <div class="cart me-3 ">
+                        <li><a href="{% url 'cart' %}">
+                            <svg class="cart" width="15" height="15">
+                                <use xlink:href="#cart"></use>
+                            </svg> &nbsp; ({{ request.session.product_count }})
+                        </a>
+                        </li>
+
+
+                    </div>
+                </ul>
+                <ul class="navbar-nav d-lg-block ms-auto me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-ltr text-white" href="{% url 'about' %}">ABOUT</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle nav-link-ltr text-white" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            SHOP
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'shop' %}">Shop</a></li>
+                            <li><a class="dropdown-item" href="#">Shop-Single</a></li>
+
+
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle nav-link-ltr text-white" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Pages
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="pages">
+                            <li><a href="{% url 'about' %}" class="dropdown-item">About Us</a></li>
+                            <li><a href="{% url 'cart' %}" class="dropdown-item">Cart</a></li>
+                            <li><a href="{% url 'wishlist' %}" class="dropdown-item">Wishlist</a></li>
+                            <li><a href="{% url 'checkout' %}" class="dropdown-item">Checkout</a></li>
+                            <li><a href="{% url 'contact' %}" class="dropdown-item">Contact</a></li>
+                            <li><a href="{% url 'faqs' %}" class="dropdown-item">FAQs</a></li>
+
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle nav-link-ltr text-white" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Articles
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'blog' %}">Blog</a></li>
+                            <li><a class="dropdown-item" href="single-post.html">Single-post</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <ul class="navbar-nav d-lg-block d-none list-unstyled">
+                <div class="login">
+                    <li><a class="nav-link nav-link-ltr" href="{% url 'account' %}">
+                        <svg class="man" width="15"
+                             height="15">
+                            <use xlink:href="#man"></use>
+                        </svg> &nbsp; LOGIN</a></li>
+                </div>
+                <div class="search">
+                    <li class="search-box"><a class="nav-link nav-link-ltr search-button" href="#">
+                        <svg
+                                class="search" width="15" height="15">
+                            <use xlink:href="#search"></use>
+                        </svg> &nbsp; SEARCH</a></li>
+                </div>
+                <div class="wish">
+                    <li><a class="nav-link nav-link-ltr" href="{% url 'wishlist' %}">
+                        <svg class="wishlist" width="15"
+                             height="15">
+                            <use xlink:href="#wishlist"></use>
+                        </svg> &nbsp; ({{ request.session.wishlist_count|default:0 }})</a></li>
+                </div>
+                <div class="cart">
+                    <li><a class="nav-link nav-link-ltr" href="" data-bs-toggle="offcanvas"
+                           data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">
+                        <svg class="cart"
+                             width="15" height="15">
+                            <use xlink:href="#cart"></use>
+                        </svg> &nbsp; ({{ request.session.product_count|default:0 }})</a></li>
+                </div>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<script>
+    $(document).ready(function () {
+    // Функция добавления товара в корзину
+    $('.add-to-cart').click(function (e) {
+        e.preventDefault();
+        let productId = $(this).data('product-id');
+        let action = $(this).data('action'); // 'add' или 'delete'
+
+        $.ajax({
+            type: 'POST',
+            url: '/update-cart/',
+            data: {
+                'product_id': productId,
+                'action': action,
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            },
+            success: function (response) {
+                // Обновляем содержимое корзины в canvas
+                $('#cart-items').html(response.cart_items);
+            }
+        });
+    });
+});
+
+
+</script>
+
